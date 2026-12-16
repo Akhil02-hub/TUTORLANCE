@@ -1,94 +1,474 @@
-# Tutorlane · marketing website & owner dashboard
+# Tutorlane — Marketing Website & Owner Dashboard
 
-This is the sales website for tutor management software, **not** a production tutor/student application. Tutorlane is a working brand. The custom 3D hero is made from SVG and CSS perspective; the interactive product tour uses fictional records in memory. No action in the tour takes money, changes real student records or sends reminders.
+Tutorlane is a marketing website for tutor management software. It includes an owner dashboard for managing website content, pricing, enquiries, and basic analytics.
 
-## Open the website and sign in
+> **Important:** This is a marketing website, not a production tutor or student application. The custom 3D hero uses SVG and CSS perspective. The interactive product tour uses fictional in-memory records. No tour action processes payments, modifies real student records, or sends reminders.
 
-1. Open the running website. Use **Owner sign-in** in the footer or visit **`/admin`** on the same site.
-2. For first-time setup, copy the one-time code from the **private `owner-setup.txt`** file. It is in the project workspace by default, or inside `DATA_DIR` when that environment variable is set. **Do not publish, share or commit this file.** It is not available through a web URL.
-3. Enter your sign-in email and a password of 12 or more characters. Save the password in a password manager. The server invalidates the code and removes the file on activation. There is one owner account, with no default password.
-4. If an embedded preview blocks the sign-in cookie, open the website in its own browser tab and visit `/admin` there. The login cookie is HTTP-only and lasts 12 hours. Use **Account** to change credentials. Saving account changes signs out other sessions.
+---
 
-The source ZIP contains no accounts, enquiry records or setup codes. A new installation generates its own code. The preview is not your permanent hosting: edits and leads are stored by the running server, not copied into the downloadable source.
+## 1. Open the Website & Sign In
 
-## Configure before going live
+1. Open the running website.
+2. Select **Owner sign-in** in the footer, or visit `/admin` on the same domain.
+3. For first-time setup, retrieve the one-time activation code from the private `owner-setup.txt` file:
+   - By default, it is in the project workspace.
+   - When `DATA_DIR` is configured, it is inside that directory.
+4. Enter your sign-in email and a password of at least **12 characters**.
+5. Save your password in a password manager.
 
-Each edit screen has a **Save & publish** button. Changes apply to new page loads without a rebuild. Click **View site** to verify them. Use the launch checklist as a guide, not as a substitute for business or legal review.
+**Security notes:**
+- Never publish, share, or commit `owner-setup.txt`.
+- The activation file is not accessible through a public web URL.
+- The server invalidates the code and removes the file after activation.
+- Each installation has one owner account and no default password.
+- The login cookie is HTTP-only and expires after 12 hours.
+- Use **Account** to change your credentials. Saving account changes signs out other sessions.
 
-| Owner area | What to do |
-| --- | --- |
-| **Brand & contact** | Verify your brand and legal entity, upload a square symbol, enter your official email, international WhatsApp number (including country code), social URLs, HTTPS domain and SEO copy. Test the actual WhatsApp link and number before launch. Blank channels are hidden. Setting the domain here does not configure DNS or hosting. |
-| **Plans & pricing** | Edit each of Basic, Professional and Growth. Include currency with each price. A published price requires a billing period, setup charge (or confirmed absence), included features and conditions such as taxes, limits or renewal. Until supplied, prices are on request. Update or remove the introductory quotation note as appropriate. Only enable a recommendation when it is justified. |
-| **Page content** | Review the headline, comparisons, six product features, three setup steps, benefits, company story and closing copy. The hero and tour are illustrative, not connected to a tutor application. Check them against the real product. |
-| **FAQs** | Set actual support, upgrade, technical, privacy and subscription answers. Add, reorder and remove questions. |
-| **Legal pages** | Replace drafts with terms reviewed for your business and hosting arrangements. Include actual retention, sharing, rights, support, payment, refund and cancellation rules. Edit, preview, confirm review and publish each page. Drafts are visible and clearly labelled but excluded from indexing and the sitemap. Text edits reset the review checkbox. |
+**Troubleshooting:** If an embedded preview blocks the sign-in cookie, open the website in its own browser tab and visit `/admin` directly.
 
-The site does **not** invent plan benefits or customer claims. The four policy drafts are starting points, not legal advice. Review the brand name, imagery and rights before launch. The editorial classroom image and sample portraits are AI-generated illustrations, not customer endorsements or staff profiles.
+---
 
-## Handle an enquiry
+## 2. Configure the Website Before Launch
 
-- **Enquiries** receives demo, pricing, contact and support forms. A success message means the server saved the record to SQLite. The website inbox is the backend; no separate CRM or SMTP account is required, and no email is sent automatically. Refresh the inbox or leave it open for periodic refreshes.
-- Filter, search, open a record and reach the person using the email or phone links. Record private notes and status. After agreeing a demo time with them, set **Demo scheduled** and the date, then save. A visitor's proposed time is **not a confirmed booking**. Use **Schedule** for upcoming and overdue actions. The `.ics` export is a 30-minute calendar hold for your own calendar, not an invitation.
-- Mark completed demos and outcomes yourself. **Export CSV** includes the filtered enquiries. Protect those files. The delete action removes the enquiry and notes from the active database; maintain an appropriate deletion schedule for backups and exports too.
-- **Analytics** uses aggregate server counters, not visitor profiles. UTC daily counts reflect events (not unique people) and can include your own previews. It measures public page views, tour activations, pricing exposure, enquiry popup opens and contact clicks. Customer wins are recorded by owner status, not by a payment provider. This site does not collect payments.
+Each dashboard edit screen includes a **Save & publish** button. Published changes apply to new page loads without requiring a rebuild.
 
-## Run from source
+After publishing, select **View site** to verify the changes.
 
-Use Node.js 22 LTS with npm. Native packages `better-sqlite3` and `sharp` need matching platform libraries or a build toolchain if prebuilt binaries are unavailable. Install dependencies on your target platform.
+### 2.1 Brand & Contact
 
-```sh
+Verify and configure:
+
+- Brand name and legal entity.
+- Square brand symbol or logo.
+- Official email address.
+- International WhatsApp number, including country code.
+- Social media URLs.
+- HTTPS website domain.
+- SEO title and description.
+
+Test the actual WhatsApp link and contact number before launch.
+
+Blank contact channels are hidden automatically. Setting the domain in the dashboard does **not** configure DNS or hosting.
+
+### 2.2 Plans & Pricing
+
+Review the three available plans:
+
+- Basic
+- Professional
+- Growth
+
+For every published price, provide:
+
+- Currency.
+- Billing period.
+- Setup charge, or confirmation that there is no setup charge.
+- Included features.
+- Relevant conditions, such as taxes, usage limits, and renewal terms.
+
+Until these details are supplied, prices remain **on request**.
+
+Also review the introductory quotation note and enable a recommended-plan label only when justified.
+
+### 2.3 Page Content
+
+Review and update:
+
+- Main headline and hero content.
+- Product comparisons.
+- Six product features.
+- Three setup steps.
+- Benefits.
+- Company story.
+- Closing content and calls to action.
+
+The hero illustration and interactive product tour are demonstrations. They are not connected to a live tutor-management application. Ensure all marketing claims match the actual product.
+
+### 2.4 FAQs
+
+Add, edit, reorder, or remove questions.
+
+Provide accurate answers covering:
+
+- Support.
+- Plan upgrades.
+- Technical requirements.
+- Privacy.
+- Subscriptions.
+
+### 2.5 Legal Pages
+
+The four policy pages contain draft content and must be reviewed before launch.
+
+Replace drafts with terms appropriate to your business and hosting arrangements. Address:
+
+- Data retention and sharing.
+- User rights.
+- Customer support.
+- Payments and refunds.
+- Cancellation rules.
+
+For each legal page:
+
+1. Edit the content.
+2. Preview the page.
+3. Confirm that it has been reviewed.
+4. Publish it.
+
+Draft pages remain visible and clearly labelled, but they are excluded from indexing and the sitemap. Editing a legal page resets its review checkbox.
+
+> The policy drafts are starting points, not legal advice. Obtain appropriate business and legal review before publishing them.
+
+### 2.6 Brand & Image Rights
+
+Review the brand name, imagery, and usage rights before launch.
+
+The editorial classroom image and sample portraits are AI-generated illustrations. They are not customer endorsements or staff profiles.
+
+---
+
+## 3. Manage Website Enquiries
+
+The **Enquiries** section receives submissions from:
+
+- Demo request forms.
+- Pricing forms.
+- Contact forms.
+- Support forms.
+
+A successful submission means the server saved the enquiry to SQLite.
+
+### 3.1 How the Enquiry Inbox Works
+
+The website inbox is the backend. It does not require a separate CRM or SMTP account.
+
+- No email is sent automatically.
+- Refresh the inbox to retrieve new records.
+- The inbox also supports periodic refreshes while open.
+- Search, filter, and open enquiry records.
+- Contact people using their email or phone links.
+- Add private notes and update enquiry status.
+
+### 3.2 Schedule a Demo
+
+After agreeing on a demo time with the person:
+
+1. Open the enquiry.
+2. Set its status to **Demo scheduled**.
+3. Enter the agreed date.
+4. Save the record.
+
+**Important:** A time proposed by a visitor is not a confirmed booking. Confirm the time with the person before scheduling it.
+
+Use the **Schedule** section to review upcoming and overdue actions.
+
+The `.ics` export creates a 30-minute calendar hold for your own calendar. It does not send an invitation to the visitor.
+
+### 3.3 Track Outcomes & Export Data
+
+- Mark completed demos and their outcomes manually.
+- Use **Export CSV** to export the currently filtered enquiries.
+- Protect exported files because they may contain personal information.
+- The delete action removes an enquiry and its notes from the active database.
+
+Maintain an appropriate deletion schedule for backups and exported files as well.
+
+---
+
+## 4. Analytics
+
+The **Analytics** dashboard uses aggregate server counters, not individual visitor profiles.
+
+It tracks:
+
+| Metric | What It Measures |
+|---|---|
+| Page views | Public website page views |
+| Tour activations | Product tour activations |
+| Pricing exposure | Pricing section exposure |
+| Enquiry popup opens | Enquiry popup interactions |
+| Contact clicks | Contact link interactions |
+
+Additional notes:
+
+- Daily counts use UTC.
+- Counts represent events, not unique visitors.
+- Your own previews may be included.
+- Customer wins are recorded through owner-updated enquiry status.
+- No payment provider is connected.
+- The website does not collect payments.
+
+---
+
+## 5. Run the Project from Source
+
+### Requirements
+
+- Node.js 22 LTS.
+- npm.
+- A compatible platform environment for native dependencies.
+
+The native packages `better-sqlite3` and `sharp` require matching platform libraries. If prebuilt binaries are unavailable, a build toolchain may be required.
+
+### Installation
+
+```bash
 npm ci
+```
+
+### Type Checking
+
+```bash
 npm run check
+```
+
+### Start the Application
+
+```bash
 npm start
 ```
 
-`npm start` builds the production client and server and starts the site at port 3000. With a prebuilt application use `npm run serve` instead. Do not open `index.html` directly or upload this project to a static-only host. Express renders the marketing pages on the server, serves only public assets, and provides the owner and enquiry APIs.
+The `npm start` command builds the production client and server, then starts the application on port `3000`.
 
-### Hosting
+To run an already-built application:
 
-Use a **single Node service with a persistent, writable local volume** and an HTTPS reverse proxy. Serve the entire app on the same origin at the domain root. Do not expose a directory listing of the project or serve the database, setup file, backups, or server bundle as assets. Never store live enquiries exclusively on an ephemeral deployment filesystem.
+```bash
+npm run serve
+```
 
-| Environment | Meaning |
-| --- | --- |
-| `PORT` | Port to bind on `0.0.0.0`, default `3000`. |
-| `DATA_DIR` | Path on a private persistent disk. Contains `website.sqlite`, `brand/` and, before activation, `owner-setup.txt`. If unset, data is in `./data`, with the one-time code in the project root. |
-| `SITE_URL` | Optional public HTTPS origin used for SEO before you set a domain in the dashboard. |
-| `TRUST_PROXY_HOPS` | Number of trusted reverse proxies, default `1`. Set `0` for a direct server. Configure the edge proxy to set the correct client address and HTTPS forwarding headers. |
-| `COOKIE_SECURE=1` | Enforce secure owner cookies for HTTPS deployments. Leave unset for local HTTP testing. |
-| `SELF_FRAME_ONLY=1` | Restrict embedding to the site itself. Set for your own production domain. Leave unset for the embedded Arena live preview. |
+**Important:**
+- Do not open `index.html` directly in a browser.
+- Do not upload the project to a static-only hosting provider.
+- Express renders the marketing pages on the server, serves public assets, and provides the owner and enquiry APIs.
 
-A multi-stage Dockerfile is included. For example, to run behind an HTTPS reverse proxy on the same host:
+---
 
-```sh
+## 6. Production Hosting
+
+### Recommended Architecture
+
+Use:
+
+- A single Node.js service.
+- A persistent, writable local volume.
+- An HTTPS reverse proxy.
+- The entire application on the same origin at the domain root.
+
+Do not expose the project directory, database, setup file, backups, or server bundle as public assets.
+
+Never store live enquiries exclusively on an ephemeral deployment filesystem.
+
+### Environment Variables
+
+| Variable | Description |
+|---|---|
+| `PORT` | Port to bind on `0.0.0.0`. Default: `3000`. |
+| `DATA_DIR` | Private persistent directory containing `website.sqlite`, `brand/`, and the initial `owner-setup.txt`. |
+| `SITE_URL` | Optional public HTTPS origin used for SEO before a domain is configured in the dashboard. |
+| `TRUST_PROXY_HOPS` | Number of trusted reverse proxies. Default: `1`. Set to `0` for a direct server. |
+| `COOKIE_SECURE=1` | Enforces secure owner cookies for HTTPS deployments. Leave unset for local HTTP testing. |
+| `SELF_FRAME_ONLY=1` | Restricts embedding to the website itself. Enable on your production domain; leave unset for the embedded Arena live preview. |
+
+When `DATA_DIR` is unset, application data is stored in `./data`, and the one-time setup code is generated in the project root.
+
+### Docker Deployment
+
+A multi-stage Dockerfile is included.
+
+Example deployment behind an HTTPS reverse proxy on the same host:
+
+```bash
 docker build -t tutorlane-site .
-docker run -d --name tutorlane --restart unless-stopped \
-  -p 127.0.0.1:3000:3000 -v tutorlane-data:/var/lib/tutorlane \
-  -e COOKIE_SECURE=1 -e TRUST_PROXY_HOPS=1 tutorlane-site
+
+docker run -d \
+  --name tutorlane \
+  --restart unless-stopped \
+  -p 127.0.0.1:3000:3000 \
+  -v tutorlane-data:/var/lib/tutorlane \
+  -e COOKIE_SECURE=1 \
+  -e TRUST_PROXY_HOPS=1 \
+  tutorlane-site
 ```
 
-Read the activation file on the private volume using your hosting provider’s secure terminal or file manager. Route the domain to the service, enable HTTPS, restrict server access, configure backups and test public requests and sign-in on the deployed origin. Default form controls include server validation, a honeypot, request deduplication, same-origin JSON submissions and rate limits. At higher volumes add appropriate edge protections and move the database and counters to managed infrastructure before scaling horizontally.
+### Production Launch Steps
 
-### Maintenance
+1. Deploy the Node.js service.
+2. Configure a private persistent data volume.
+3. Read the activation file through your hosting provider's secure terminal or file manager.
+4. Point your domain to the service.
+5. Enable HTTPS.
+6. Restrict server and filesystem access.
+7. Configure backups.
+8. Test public website requests and owner sign-in on the deployed domain.
+9. Test actual contact destinations and forms.
 
-- `npm run backup -- /path/to/private/backups` creates a timestamped, checked SQLite snapshot without active sessions or setup codes, plus uploaded logos. Configure scheduled encrypted off-site backups on your host. Set the same `DATA_DIR` for all administrative commands. To restore, stop the app, back up current files, restore `website.sqlite` and `brand/` together with restricted permissions and restart.
-- Lost owner password: stop the web process and use `npm run owner:reset -- --confirm` in a private terminal with the same data directory. Restart to generate a new one-time activation file. This removes the owner and all sessions but keeps the site and enquiries. Anyone with write access to the server can reset the owner; restrict access accordingly.
-- The owner console is the source of truth after initialisation. `server/defaults.ts` seeds new installations only. Text is not evaluated as HTML. Public metadata, structured data, social preview, `robots.txt` and `sitemap.xml` use the saved settings. Inter is self-hosted under the SIL Open Font License (see `public/fonts/inter-license.txt`).
+### Built-in Request Protections
 
-## Verification
+Default form controls include:
 
-`npm run check` checks the strict TypeScript types. `npm run build` builds the optimised SSR server and client. The Playwright suite creates an owner and edits content, so **never run it against a live site**. Use a fresh, isolated temporary directory and a free test port, with no customer data. Install Python Playwright and its Chromium browser first. In one terminal:
+- Server-side validation.
+- Honeypot protection.
+- Request deduplication.
+- Same-origin JSON submissions.
+- Rate limits.
 
-```sh
+At higher volumes, add appropriate edge protections and move the database and counters to managed infrastructure before scaling horizontally.
+
+---
+
+## 7. Backups & Maintenance
+
+### 7.1 Create a Backup
+
+Run:
+
+```bash
+npm run backup -- /path/to/private/backups
+```
+
+The command creates a timestamped, checked SQLite snapshot. It excludes active sessions and setup codes and includes uploaded logos.
+
+Configure scheduled, encrypted, off-site backups on your hosting provider.
+
+Always use the same `DATA_DIR` for all administrative commands.
+
+### 7.2 Restore a Backup
+
+1. Stop the application.
+2. Back up the current files.
+3. Restore `website.sqlite` and `brand/` together.
+4. Apply restricted file permissions.
+5. Restart the application.
+
+### 7.3 Reset a Lost Owner Password
+
+If the owner password is lost:
+
+```bash
+npm run owner:reset -- --confirm
+```
+
+Run this from a private terminal using the same data directory.
+
+The reset process:
+
+- Removes the owner account.
+- Invalidates all existing sessions.
+- Keeps the website and enquiry records.
+- Generates a new one-time activation file after restart.
+
+Anyone with write access to the server can reset the owner account. Restrict server access accordingly.
+
+### 7.4 Source of Truth
+
+After initialisation, the owner dashboard is the source of truth for website content.
+
+`server/defaults.ts` provides seed values only for new installations.
+
+Additional implementation details:
+
+- Text content is not evaluated as HTML.
+- Public metadata and structured data use saved settings.
+- Social previews use saved settings.
+- `robots.txt` and `sitemap.xml` use saved settings.
+- Inter is self-hosted under the SIL Open Font License.
+
+Font license:
+
+```text
+public/fonts/inter-license.txt
+```
+
+---
+
+## 8. Verification & Testing
+
+### 8.1 Automated Checks
+
+Run strict TypeScript checks:
+
+```bash
+npm run check
+```
+
+Build the application:
+
+```bash
 npm run build
-DATA_DIR=/tmp/tutorlane-qa-check PORT=3901 npm run serve
 ```
 
-In another terminal on the same development machine:
+### 8.2 Playwright Test Suite
 
-```sh
-QA_DIR=/tmp/tutorlane-qa-check QA_PORT=3901 AXE=1 python checks/website.py
+The Playwright suite creates an owner account and edits website content.
+
+> **Never run this suite against a live website.** Use a fresh, isolated temporary directory and an unused test port with no customer data.
+
+Install Python Playwright and its Chromium browser before running the tests.
+
+**Terminal 1 — Build and start the isolated QA server:**
+
+```bash
+npm run build
+
+DATA_DIR=/tmp/tutorlane-qa-check \
+PORT=3901 \
+npm run serve
 ```
 
-Stop the QA server and securely remove its temporary directory afterward. This suite covers page routes, anchors, forms and error states, pricing selection, tour data interactions, keyboard controls, responsive layouts, publishing, login, enquiries, scheduling and exports. The optional axe checks are automated scans, not a certification. Confirm the final site on physical devices and with your actual contact destinations before opening it to customers.
-#   T U T O R L A N C E  
- 
+**Terminal 2 — Run the tests on the same development machine:**
+
+```bash
+QA_DIR=/tmp/tutorlane-qa-check \
+QA_PORT=3901 \
+AXE=1 \
+python checks/website.py
+```
+
+After testing:
+
+1. Stop the QA server.
+2. Securely remove the temporary QA directory.
+
+### 8.3 Test Coverage
+
+The suite covers:
+
+- Page routes and anchors.
+- Forms and error states.
+- Pricing selection.
+- Product tour interactions.
+- Keyboard controls.
+- Responsive layouts.
+- Content publishing.
+- Owner login.
+- Enquiry management.
+- Scheduling.
+- Data exports.
+
+Optional axe checks are automated accessibility scans, not an accessibility certification.
+
+Finally, test the deployed website on physical devices and verify all contact destinations before opening it to customers.
+
+---
+
+## 9. Final Launch Checklist
+
+Use this checklist before making Tutorlane publicly available.
+
+- [ ] Verify the brand name and legal entity.
+- [ ] Upload the official brand symbol.
+- [ ] Configure and test email and WhatsApp links.
+- [ ] Configure the production domain and HTTPS.
+- [ ] Review all three plans and their pricing details.
+- [ ] Verify all product claims and features.
+- [ ] Review page content, comparisons, and FAQs.
+- [ ] Replace and review all legal policy drafts.
+- [ ] Confirm the legal-page review status.
+- [ ] Test demo, pricing, contact, and support forms.
+- [ ] Test owner login on the production domain.
+- [ ] Configure persistent storage and backups.
+- [ ] Verify enquiry management and CSV exports.
+- [ ] Test responsive layouts on physical devices.
+- [ ] Confirm that no private files or directories are publicly accessible.
+
+**Tutorlane is ready for launch only after the actual product, business details, legal content, contact channels, and production environment have been verified.**
