@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.cache
+**/.npm
+.git
+.arena
+.env*
+**/*.sqlite*
+**/owner-setup.txt
+**/data
+*.zip
+backups

@@ -1,0 +1,46 @@
+{
+  "name": "tutorlane-site",
+  "description": "Self-hosted tutor software marketing site, product tour and owner console",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build && esbuild server/index.tsx --bundle --platform=node --packages=external --format=esm --target=node20 --outfile=dist/server.js",
+    "start": "npm run build && node dist/server.js",
+    "serve": "node dist/server.js",
+    "owner:reset": "node scripts/reset-owner.mjs",
+    "backup": "node scripts/backup.mjs",
+    "format": "prettier --write src server scripts vite.config.ts tsconfig.json"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.4.1",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "lucide-react": "0.577.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sharp": "^0.34.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "axe-core": "^4.11.2",
+    "esbuild": "^0.27.3",
+    "prettier": "^3.8.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}

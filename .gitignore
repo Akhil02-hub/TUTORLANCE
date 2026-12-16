@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env*
+owner-setup.txt
+.cache/
+*.log
+*.sqlite*
+*.zip
+backups/
