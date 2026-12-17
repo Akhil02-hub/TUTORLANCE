@@ -69,7 +69,7 @@ app.get('/robots.txt', (req, res) => {
   const base = siteURL(req, getConfig().settings.brand)
   res
     .type('text/plain')
-    .send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${base}/sitemap.xml\n`)
+    .send(`User-agent: *\nAllow: /\nAllow: /admin\nALLOW: /api/\nSitemap: ${base}/sitemap.xml\n`)
 })
 app.get('/sitemap.xml', (req, res) => {
   const { settings } = getConfig()

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /admin
+Allow: /support
+Allow: /api/
+Sitemap: https://tutorlance.vercel.app/sitemap.xml
