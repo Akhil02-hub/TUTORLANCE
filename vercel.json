@@ -1,0 +1,10 @@
+{
+    "framework": "express",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "functions": "dist/server.js",
+    "routes": {
+        "/admin/*": "dist/server.js",
+        "/api/*": "dist/server.js"
+    }
+}
